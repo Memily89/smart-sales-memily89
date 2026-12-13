@@ -18,6 +18,7 @@ Tasks:
 # Import from Python Standard Library
 import pathlib
 import sys
+
 import pandas as pd
 
 # Ensure project root is in sys.path for local imports
@@ -25,7 +26,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 # Import local modules (e.g. utils/logger.py)
 from utils.logger import logger
-from utils.data_scrubber import DataScrubber
 
 # Constants
 SCRIPTS_DATA_PREP_DIR: pathlib.Path = pathlib.Path(__file__).resolve().parent

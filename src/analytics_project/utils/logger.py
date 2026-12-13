@@ -1,5 +1,4 @@
-"""
-Logger Setup Script
+"""Logger Setup Script
 File: utils/logger.py
 
 This script provides logging functions for the project. Logging is an essential way to

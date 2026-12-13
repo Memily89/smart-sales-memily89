@@ -1206,3 +1206,4 @@ dtype: int64
 2025-12-04 00:59:31.383 | INFO     | __main__:main:335 - FINISHED prepare_products_data.py
 2025-12-04 00:59:31.383 | INFO     | __main__:main:336 - ==================================
 2025-12-04 01:00:08.545 | INFO     | __main__:create_olap_cube:380 - OLAP cube written to C:\Repos\bi-analytics-data-project-01\data\olap_cubing_outputs\multidimensional_olap_cube.csv rows=831
+2026-12-13 13:34:42.222 | INFO     | __main__:create_olap_cube:380 - OLAP cube written to C:\Repos\bi-analytics-data-project-01\data\olap_cubing_outputs\multidimensional_olap_cube.csv rows=831

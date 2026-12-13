@@ -1,5 +1,4 @@
-"""
-utils/data_scrubber.py
+"""utils/data_scrubber.py
 
 Reusable utility class for performing common data cleaning and
 preparation tasks on a pandas DataFrame.
@@ -17,8 +16,8 @@ Use this class to perform similar cleaning operations across multiple files.
 """
 
 import io
+
 import pandas as pd
-from typing import Dict, Tuple, Union, List
 
 
 class DataScrubber:
@@ -31,20 +30,20 @@ class DataScrubber:
     # ---------------------------
     # Consistency Checks
     # ---------------------------
-    def check_data_consistency_before_cleaning(self) -> Dict[str, Union[pd.Series, int]]:
+    def check_data_consistency_before_cleaning(self) -> dict[str, pd.Series | int]:
         """Return counts of null and duplicate entries before cleaning."""
         return {
-            'null_counts': self.df.isnull().sum(),
-            'duplicate_count': self.df.duplicated().sum(),
+            "null_counts": self.df.isnull().sum(),
+            "duplicate_count": self.df.duplicated().sum(),
         }
 
-    def check_data_consistency_after_cleaning(self) -> Dict[str, Union[pd.Series, int]]:
+    def check_data_consistency_after_cleaning(self) -> dict[str, pd.Series | int]:
         """Return counts of null and duplicate entries after cleaning; assert all clean."""
         null_counts = self.df.isnull().sum()
         duplicate_count = self.df.duplicated().sum()
         assert null_counts.sum() == 0, "Data still contains null values after cleaning."
         assert duplicate_count == 0, "Data still contains duplicate records after cleaning."
-        return {'null_counts': null_counts, 'duplicate_count': duplicate_count}
+        return {"null_counts": null_counts, "duplicate_count": duplicate_count}
 
     # ---------------------------
     # Column Operations
@@ -56,7 +55,7 @@ class DataScrubber:
         self.df[column] = self.df[column].astype(new_type)
         return self.df
 
-    def drop_columns(self, columns: List[str]) -> pd.DataFrame:
+    def drop_columns(self, columns: list[str]) -> pd.DataFrame:
         """Drop specified columns from the DataFrame."""
         missing = [col for col in columns if col not in self.df.columns]
         if missing:
@@ -64,7 +63,7 @@ class DataScrubber:
         self.df = self.df.drop(columns=columns)
         return self.df
 
-    def rename_columns(self, column_mapping: Dict[str, str]) -> pd.DataFrame:
+    def rename_columns(self, column_mapping: dict[str, str]) -> pd.DataFrame:
         """Rename columns based on a mapping {old_name: new_name}."""
         missing = [col for col in column_mapping if col not in self.df.columns]
         if missing:
@@ -72,7 +71,7 @@ class DataScrubber:
         self.df = self.df.rename(columns=column_mapping)
         return self.df
 
-    def reorder_columns(self, columns: List[str]) -> pd.DataFrame:
+    def reorder_columns(self, columns: list[str]) -> pd.DataFrame:
         """Reorder columns according to a specified list."""
         missing = [col for col in columns if col not in self.df.columns]
         if missing:
@@ -101,7 +100,7 @@ class DataScrubber:
     # Missing Data
     # ---------------------------
     def handle_missing_data(
-        self, drop: bool = False, fill_value: Union[None, float, int, str] = None
+        self, drop: bool = False, fill_value: None | float | str = None
     ) -> pd.DataFrame:
         """Drop or fill missing data."""
         if drop:
@@ -114,7 +113,7 @@ class DataScrubber:
     # Outliers
     # ---------------------------
     def filter_column_outliers(
-        self, column: str, lower_bound: Union[float, int], upper_bound: Union[float, int]
+        self, column: str, lower_bound: float, upper_bound: float
     ) -> pd.DataFrame:
         """Filter outliers in a numeric column based on lower and upper bounds."""
         if column not in self.df.columns:
@@ -129,7 +128,7 @@ class DataScrubber:
         """Parse a column as datetime and add a new column 'StandardDateTime'."""
         if column not in self.df.columns:
             raise ValueError(f"Column '{column}' not found in the DataFrame.")
-        self.df['StandardDateTime'] = pd.to_datetime(self.df[column], errors='coerce')
+        self.df["StandardDateTime"] = pd.to_datetime(self.df[column], errors="coerce")
         return self.df
 
     # ---------------------------
@@ -143,10 +142,10 @@ class DataScrubber:
     # ---------------------------
     # Data Inspection
     # ---------------------------
-    def inspect_data(self) -> Tuple[str, str]:
+    def inspect_data(self) -> tuple[str, str]:
         """Return string representations of DataFrame info and summary statistics."""
         buffer = io.StringIO()
         self.df.info(buf=buffer)
         info_str = buffer.getvalue()
-        describe_str = self.df.describe(include='all').to_string()
+        describe_str = self.df.describe(include="all").to_string()
         return info_str, describe_str

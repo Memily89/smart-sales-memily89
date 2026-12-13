@@ -1,5 +1,4 @@
-"""
-Prepares Customer data from CSV
+"""Prepares Customer data from CSV
 
 Run from project root with:
     python -m analytics_project.data_prep.prepare_customers
@@ -18,14 +17,15 @@ Tasks handles:
 # Import from Python Standard Library and external packages
 import pathlib
 import sys
+
 import pandas as pd
 
 # Ensure project root is in sys.path for local imports
 sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent))
 
 # Import local modules (e.g. utils/logger.py)
-from utils.logger import logger
 from utils.data_scrubber import DataScrubber
+from utils.logger import logger
 
 # Constants
 SCRIPTS_DATA_PREP_DIR: pathlib.Path = pathlib.Path(__file__).resolve().parent

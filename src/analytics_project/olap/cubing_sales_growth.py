@@ -108,7 +108,7 @@ def ingest_warehouse() -> pd.DataFrame:
         raise
 
 
-def _first_existing_column(df: pd.DataFrame, candidates: list[str]) -> str | None:  # noqa: UP045
+def _first_existing_column(df: pd.DataFrame, candidates: list[str]) -> str | None:
     for c in candidates:
         if c in df.columns:
             return c
@@ -260,15 +260,15 @@ def _aggregate_cube(df: pd.DataFrame) -> pd.DataFrame:
     cube = df.groupby(group_cols, dropna=False, as_index=False).agg(agg)
 
     cube["average_selling_price"] = cube.apply(
-        lambda r: (r["sales_revenue"] / r["units_sold"])
-        if r["units_sold"] not in (0, np.nan)
-        else np.nan,
+        lambda r: (
+            (r["sales_revenue"] / r["units_sold"]) if r["units_sold"] not in (0, np.nan) else np.nan
+        ),
         axis=1,
     )
     cube["average_gross_profit"] = cube.apply(
-        lambda r: (r["gross_profit"] / r["units_sold"])
-        if r["units_sold"] not in (0, np.nan)
-        else np.nan,
+        lambda r: (
+            (r["gross_profit"] / r["units_sold"]) if r["units_sold"] not in (0, np.nan) else np.nan
+        ),
         axis=1,
     )
 
