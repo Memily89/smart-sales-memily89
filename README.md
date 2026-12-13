@@ -82,7 +82,7 @@ In VS Code, open your repository, then open a terminal (Terminal / New Terminal)
 
 ```shell
 uv sync --extra dev --extra docs --upgrade
-uv sync --extra dev --extra docs --upgrade
+uv cache clean
 git add .
 uvx ruff check --fix
 uvx pre-commit autoupdate
