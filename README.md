@@ -82,7 +82,7 @@ In VS Code, open your repository, then open a terminal (Terminal / New Terminal)
 
 ```shell
 uv sync --extra dev --extra docs --upgrade
-uv cache clean
+uv sync --extra dev --extra docs --upgrade
 git add .
 uvx ruff check --fix
 uvx pre-commit autoupdate
@@ -217,11 +217,6 @@ Each time forward progress is made, remember to git add-commit-push.
     - Ensure data types are compatible.
   - Load: Load to data/warehouse/smart_sales.db
 
-### TO DO: Added Images, table dimensions, etc.
-
-### Challenges encountered
-- TO BE ADDED
-
 # P5: Cross-Platform Reporting with Power BI
 ### Connecting data-warehouse to BI Tools, Power BI.
 - Requirements:
@@ -242,6 +237,7 @@ Each time forward progress is made, remember to git add-commit-push.
   - OLAP Creation
   - Create OLAP calculating for new metrics for further analysis and insights
   - OLAP output to new csv data/olap_cubing_outputs/multidimensional_olap_cube.csv
+    - ![alt text](src/analytics_project/results/olap_cube_csv_output.png)
 # P7 Custom BI Project
   # Section 1. Business Goal
   - Identify regional product sales trends to identify product and store sales performance
@@ -272,6 +268,8 @@ Each time forward progress is made, remember to git add-commit-push.
       - Export to new CSV
     - Import CSV to Power BI
   - Data Transformation
+  ![alt text](src/analytics_project/results/power_bi_dashboard.png)
+  ![alt text](src/analytics_project/results/time_trend_analysis.png)
     - New columns generated
       - units_sold
       - total_cogs
@@ -285,4 +283,4 @@ Each time forward progress is made, remember to git add-commit-push.
     - Drilldown: Region, Qtr ,Product item
     - Aggregation: AVG, SUM, COUNT,
     - Trend Analysis: Time series visualization
-    -
+
